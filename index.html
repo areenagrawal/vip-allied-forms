@@ -197,7 +197,7 @@ if(Object.values(U).includes('busy'))return;busy=true;E={};S.msg='';draw();wait(
 const f={consent:true,lang:L,dob:day('dob'),nomdob:day('nomdob'),aadhaar:digits(A.aadhaar),mobile:digits(A.mobile),uan:digits(A.uan),esicno:digits(A.esicno),acno:digits(A.acno)};['name','father','gender','married','esic','address','nominee','nomrel','account','pan','bank','ifsc','dept','rid','prid'].forEach(k=>f[k]=A[k]||'');
 const l=Object.keys(P).filter(k=>k!==(A.esic==='Never had one'?'card':'photo'));
 let r;try{let[refs,pics]=await parts(l);r=await call('submit',{...who(),refs},f,pics);if(r&&r.err==='again'){l.forEach(k=>{if(Q[k])Q[k].ok=false});r=await call('submit',who(),f,(await parts(l))[1])}}catch(x){r={err:'net'}}busy=false;wait();
-if(r&&r.ok){const nm=A.name;clear();S.person.name=nm;S.v='ok';draw();top0();return}
+if(r&&r.ok){const nm=A.name;call('tidy',{sid}).catch(()=>{});clear();S.person.name=nm;S.v='ok';draw();top0();return}
 if(r&&r.err==='fields'){r.bad.forEach(k=>{const p=['front','back','card','photo','panp'].includes(k);if(k==='aadhaarused')E.aadhaar='e_aadhaarused';else E[k]=p?'e_pic':T['e_'+k]?'e_'+k:k==='nomdob'?'e_dob':'e_need'});S.msg='e_fix';draw();first();return}
 if(r&&['done','closed','link','locked'].includes(r.err)){S.v='stop';S.msg='x_'+r.err;draw();top0();return}
 S.msg='x_net';draw();$('#top').scrollIntoView({block:'center'})}
