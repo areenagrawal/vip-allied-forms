@@ -9,15 +9,34 @@
 <meta property="og:url" content="https://form.vipalliedgroup.com/"><meta property="og:image" content="https://form.vipalliedgroup.com/preview.jpg">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="VIP Allied Group, Fauji Security Services">
 <link rel="icon" href="icon.png">
-<style>html,body{margin:0;height:100%;background:#13274D;font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif}
-#w{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px;box-sizing:border-box}
-#w img{width:170px;height:170px}#w h1{font-size:21px;margin:6px 0 2px}#w p{font-size:17px;line-height:1.5;margin:8px 0;max-width:420px}#w a{color:#FFC27A}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;visibility:hidden}</style></head>
-<body><div id="w"><img src="logo.png" alt="VIP Allied Group"><h1>Fauji Security Services</h1><p style="margin:0">(VIP Allied Group)</p><p id="m" role="status">फॉर्म खुल रहा है…<br>Opening the form…</p><p id="s" hidden>फॉर्म न खुले तो <a id="a" href="#" rel="noreferrer">यहां दबाएं</a><br>If it does not open, <a id="b" href="#" rel="noreferrer">press here</a></p>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#13274D;font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif}
+#w{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}
+.lg{position:relative;width:200px;height:200px;display:grid;place-items:center}.lg img{width:170px;height:170px;border-radius:50%}
+h1{font-size:22px;margin:8px 0 2px}p{font-size:17px;line-height:1.5;margin:6px 0;max-width:420px}a{color:#FFC27A}[hidden]{display:none!important}
+button{display:block;width:100%;max-width:360px;margin:12px auto 0;padding:14px 16px;border:0;border-radius:12px;background:#fff;color:#13274D;font:inherit;font-size:19px;font-weight:700;line-height:1.35;cursor:pointer}button span{display:block;font-size:15px;font-weight:400;color:#4a5872}
+button:focus-visible{outline:3px solid #F7992E;outline-offset:3px}button:active{background:#e6ebf5}.safe{font-size:15px;color:#c9d3e6;margin-top:20px}#c{width:100%}
+.on .lg::after{content:"";position:absolute;inset:0;border-radius:50%;border:5px solid #ffffff2e;border-top-color:#F7992E;animation:r 1s linear infinite}
+.d i{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:50%;background:#F7992E;animation:b 1.2s infinite}.d i:nth-child(2){animation-delay:.2s}.d i:nth-child(3){animation-delay:.4s}
+@keyframes r{to{transform:rotate(1turn)}}@keyframes b{0%,60%,100%{opacity:.25}30%{opacity:1}}@media(prefers-reduced-motion:reduce){.on .lg::after{animation-duration:4s}}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;visibility:hidden}iframe.show{visibility:visible}</style></head>
+<body><div id="w"><div class="lg"><img src="logo.png" alt="VIP Allied Group"></div><h1>Fauji Security Services</h1><p style="margin:0">(VIP Allied Group)</p>
+<div id="c"><p style="margin:14px auto 0">PF और ESIC जानकारी फॉर्म<br>PF and ESIC details form</p>
+<button id="bw">मैं कर्मचारी हूँ<span>I am a worker</span></button><button id="bs">मैं सुपरवाइजर हूँ<span>I am a supervisor</span></button>
+<p class="safe" style="margin-left:auto;margin-right:auto">हम कभी OTP, बैंक PIN या पैसे नहीं मांगते।<br>We never ask for an OTP, bank PIN or money.</p></div>
+<div id="l" role="status" hidden><p>फॉर्म खुल रहा है<br>Opening the form</p><p class="d" aria-hidden="true"><i></i><i></i><i></i></p><p id="s" hidden>फॉर्म न खुले तो <a class="a" href="#" rel="noreferrer">यहां दबाएं</a><br>If it does not open, <a class="a" href="#" rel="noreferrer">press here</a></p></div>
 <noscript><p>इस फॉर्म के लिए JavaScript चालू करें। Please turn on JavaScript.</p></noscript></div>
 <script>
-const F='https://script.google.com/macros/s/AKfycbwYwQF2wrCdlda7fq3KCL1UlcGT9u51LHSs8y4ZJbB3RlF7siIyC7lNiw8Cy1NGUVqv/exec';
-const c=(location.search.slice(1).split('&')[0]||'').replace(/=$/,'').toLowerCase(),$=i=>document.getElementById(i);
-const u=/^[a-z0-9]{8}$/.test(c)?F+'?'+(c[0]==='s'?'d':'p')+'='+c:F,f=document.createElement('iframe');$('a').href=$('b').href=u;f.title='Employee details form';f.allow='camera';f.src=u;
-f.onload=()=>{f.style.visibility='visible'};document.body.append(f);setTimeout(()=>{$('s').hidden=false},9000);
+const F='https://script.google.com/macros/s/AKfycbwYwQF2wrCdlda7fq3KCL1UlcGT9u51LHSs8y4ZJbB3RlF7siIyC7lNiw8Cy1NGUVqv/exec',$=i=>document.getElementById(i),fr={};
+let want='',slow;
+// Loads a form in the background; it is shown only when asked for and ready.
+function load(k){if(fr[k])return;const f=document.createElement('iframe');f.title='Employee details form';f.allow='camera';f.src=F+'?'+k;fr[k]={f,ok:false};f.onload=()=>setTimeout(()=>ready(k),9000);document.body.append(f)}
+function ready(k){if(!fr[k])return;fr[k].ok=true;if(want===k){clearTimeout(slow);fr[k].f.classList.add('show')}}
+function open_(k,push){want=k;load(k);if(push)history.pushState({k},'');$('c').hidden=true;$('l').hidden=false;$('s').hidden=true;$('w').classList.add('on');document.querySelectorAll('.a').forEach(a=>a.href=F+'?'+k);clearTimeout(slow);slow=setTimeout(()=>$('s').hidden=false,12000);if(fr[k].ok)ready(k)}
+function home(){want='';clearTimeout(slow);for(const k in fr)fr[k].f.classList.remove('show');$('c').hidden=false;$('l').hidden=true;$('w').classList.remove('on')}
+addEventListener('message',e=>{for(const k in fr){let w=e.source,n=0;try{while(w&&w!==fr[k].f.contentWindow&&w!==w.parent&&n++<5)w=w.parent}catch(x){w=null}if(w!==fr[k].f.contentWindow)continue;
+if(e.data==='vip-form:ready')ready(k);if(e.data==='vip-form:home'){fr[k].f.remove();delete fr[k];home();load('o=w')}}});
+addEventListener('popstate',home);
+const c=(location.search.slice(1).split('&')[0]||'').replace(/=$/,'').toLowerCase();
+if(/^[a-z0-9]{8}$/.test(c))open_((c[0]==='s'?'d':'p')+'='+c);else load('o=w');
+$('bw').onclick=()=>open_('o=w',true);$('bs').onclick=()=>open_('o=s',true);
 </script></body></html>
